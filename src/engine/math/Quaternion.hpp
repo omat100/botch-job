@@ -1,5 +1,6 @@
 #pragma once
 #include "Vector3.hpp"
+#include "Matrix4.hpp"
 
 namespace math {
     struct Quaternion {
@@ -17,4 +18,5 @@ namespace math {
     Vector3 rotateVector(const Quaternion& q, const Vector3& vector);
 
     Quaternion slerp(const Quaternion& a, const Quaternion& b, float t);
+    Matrix4 quaternionToMatrix(const Quaternion& q);
 }

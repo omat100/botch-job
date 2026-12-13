@@ -99,4 +99,33 @@ namespace math {
             weightA*a.z + weightB*end.z
         };
     }
+    Matrix4 quaternionToMatrix(const Quaternion& q) {
+        Quaternion n = unitQuaternion(q);
+
+        float xx = n.x * n.x;
+        float yy = n.y * n.y;
+        float zz = n.z * n.z;
+        float xy = n.x * n.y;
+        float xz = n.x * n.z;
+        float yz = n.y * n.z;
+        float wx = n.w * n.x;
+        float wy = n.w * n.y;
+        float wz = n.w * n.z;
+
+        Matrix4 matrix = identity();
+
+        matrix.elements[0][0] = 1 - 2 * (yy + zz);
+        matrix.elements[0][1] = 2 * (xy - wz);
+        matrix.elements[0][2] = 2 * (xz + wy);
+
+        matrix.elements[1][0] = 2 * (xy + wz);
+        matrix.elements[1][1] = 1 - 2 * (xx + zz);
+        matrix.elements[1][2] = 2 * (yz - wx);
+
+        matrix.elements[2][0] = 2 * (xz - wy);
+        matrix.elements[2][1] = 2 * (yz + wx);
+        matrix.elements[2][2] = 1 - 2 * (xx + yy);
+
+        return matrix;
+    }
 }
