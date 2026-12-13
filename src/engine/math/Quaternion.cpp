@@ -4,15 +4,15 @@
 
 namespace math {
     Quaternion operator+(const Quaternion& a, const Quaternion& b) {
-        return {a.w+b.w, a.x+b.x, a.y+b.y, a.z+b.z};
+        return Quaternion{a.w+b.w, a.x+b.x, a.y+b.y, a.z+b.z};
     }
 
     Quaternion operator-(const Quaternion& a, const Quaternion& b) {
-        return {a.w-b.w, a.x-b.x, a.y-b.y, a.z-b.z};
+        return Quaternion{a.w-b.w, a.x-b.x, a.y-b.y, a.z-b.z};
     }
 
     Quaternion operator*(const Quaternion& a, const Quaternion& b) {
-        return {
+        return Quaternion{
             a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z,
             a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
             a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
@@ -27,17 +27,17 @@ namespace math {
     Quaternion unitQuaternion(const Quaternion& q) {
         float mag = magnitude(q);
         if (mag == 0) return {1, 0, 0, 0};
-        return {q.w/mag, q.x/mag, q.y/mag, q.z/mag};
+        return Quaternion{q.w/mag, q.x/mag, q.y/mag, q.z/mag};
     }
 
     Quaternion conjugate(const Quaternion& q) {
-        return {q.w, -q.x, -q.y, -q.z};
+        return Quaternion{q.w, -q.x, -q.y, -q.z};
     }
     Quaternion fromAxisAngle(const Vector3 &axis, float angle) {
         Vector3 normalised = unitVector(axis);
         float halfAngle = angle / 2.f;
         float s = std::sin(halfAngle);
-        return {
+        return Quaternion{
             std::cos(halfAngle),
             normalised.x * s,
             normalised.y * s,
@@ -50,11 +50,18 @@ namespace math {
         if(!mag) return {1, 0, 0, 0};
         Quaternion numerator = conjugate(q);
         float denominator = mag * mag;
-        return {
+        return Quaternion{
             numerator.w / denominator,
             numerator.x / denominator,
             numerator.y / denominator,
             numerator.z / denominator
         };
+    }
+
+    Vector3 rotateVector(const Quaternion& q, const Vector3& vector) {
+        Quaternion v = {0, vector.x, vector.y, vector.z};
+        Quaternion result = q * v * inverse(q);
+
+        return Vector3{result.x, result.y, result.z};
     }
 }

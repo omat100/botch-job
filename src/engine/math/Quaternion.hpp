@@ -14,4 +14,5 @@ namespace math {
     Quaternion conjugate(const Quaternion& q);
     Quaternion fromAxisAngle(const Vector3& axis, float angle);
     Quaternion inverse(const Quaternion& q);
+    Vector3 rotateVector(const Quaternion& q, const Vector3& vector);
 }
