@@ -162,4 +162,17 @@ namespace math {
       matrix.elements[2][3] = -2 * farPlane * nearPlane/(farPlane - nearPlane);
       return matrix;
     }
+    Matrix4 orthographic(float left, float right, float bottom, float top,
+                         float nearPlane, float farPlane) {
+      Matrix4 matrix{};
+      matrix.elements[0][0] = 2/(right - left);
+      matrix.elements[0][3] = -1 * (right + left)/(right - left);
+      matrix.elements[1][1] = 2/(top - bottom);
+      matrix.elements[1][3] = -1 * (top + bottom)/(top - bottom);
+      matrix.elements[2][2] = -1 * 2/(farPlane - nearPlane);
+      matrix.elements[2][3] = -1 * (farPlane + nearPlane)/(farPlane - nearPlane);
+      matrix.elements[3][3] = 1;
+
+      return matrix;
+    }
 }
