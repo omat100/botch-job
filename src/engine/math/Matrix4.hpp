@@ -18,4 +18,5 @@ namespace math {
     Matrix4 inverse(const Matrix4& matrix);
     Matrix4 perspective(float fov, float aspectRatio, float nearPlane, float farPlane);
     Matrix4 orthographic(float left, float right, float bottom, float top, float nearPlane, float farPlane);
+    Matrix4 lookAt(const Vector3& eye, const Vector3& target, const Vector3& up);
 }

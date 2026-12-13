@@ -175,4 +175,29 @@ namespace math {
 
       return matrix;
     }
+    Matrix4 lookAt(const Vector3 &eye, const Vector3 &target,
+                   const Vector3 &up) {
+        Vector3 forward = unitVector(target - eye);
+        Vector3 right = unitVector(forward * up);
+        Vector3 correctedUp = right * forward;
+
+        Matrix4 matrix = identity();
+
+        matrix.elements[0][0] = right.x;
+        matrix.elements[0][1] = right.y;
+        matrix.elements[0][2] = right.z;
+        matrix.elements[0][3] = -1 * dot(right, eye);
+
+        matrix.elements[1][0] = correctedUp.x;
+        matrix.elements[1][1] = correctedUp.y;
+        matrix.elements[1][2] = correctedUp.z;
+        matrix.elements[1][3] = -1 * dot(correctedUp, eye);
+
+        matrix.elements[2][0] = -forward.x;
+        matrix.elements[2][1] = -forward.y;
+        matrix.elements[2][2] = -forward.z;
+        matrix.elements[2][3] = dot(forward, eye);
+
+        return matrix;
+    }
 }
