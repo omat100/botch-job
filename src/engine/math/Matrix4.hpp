@@ -15,4 +15,5 @@ namespace math {
     Matrix4 rotationZ(float angle);
     Matrix4 transpose(const Matrix4& matrix);
     float determinant(const Matrix4& matrix);
+    Matrix4 inverse(const Matrix4& matrix);
 }

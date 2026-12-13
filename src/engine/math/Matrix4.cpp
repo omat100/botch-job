@@ -1,5 +1,6 @@
 #include "Matrix4.hpp"
 #include <cmath>
+#include <stdexcept>
 
 namespace math {
     Matrix4 identity() {
@@ -112,6 +113,37 @@ namespace math {
             }
             float sign = (j % 2 == 0) ? 1.0f : -1.0f;
             result += sign * matrix.elements[0][j] * determinant3x3(minor);
+        }
+        return result;
+    }
+    Matrix4 inverse(const Matrix4& matrix) {
+        float det = determinant(matrix);
+        if (std::abs(det) < 1e-6f)
+            throw std::runtime_error("Matrix is not invertible");
+        Matrix4 cofactors{};
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                float minor[3][3]{};
+                int rowIndex = 0;
+                for (int row = 0; row < 4; row++) {
+                    if (row == i) continue;
+                    int colIndex = 0;
+                    for (int col = 0; col < 4; col++) {
+                        if (col == j) continue;
+                        minor[rowIndex][colIndex] = matrix.elements[row][col];
+                        colIndex++;
+                    }
+                    rowIndex++;
+                }
+                float sign = ((i + j) % 2 == 0) ? 1.0f : -1.0f;
+                cofactors.elements[i][j] = sign * determinant3x3(minor);
+            }
+        }
+        Matrix4 result = transpose(cofactors);
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                result.elements[i][j] /= det;
+            }
         }
         return result;
     }
