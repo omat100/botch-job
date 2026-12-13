@@ -64,4 +64,39 @@ namespace math {
 
         return Vector3{result.x, result.y, result.z};
     }
+
+    Quaternion slerp(const Quaternion& a, const Quaternion& b, float t) {
+        float cosTheta = a.w*b.w + a.x*b.x + a.y*b.y + a.z*b.z;
+
+        Quaternion end = b;
+
+        if (cosTheta < 0) {
+            end = {-b.w, -b.x, -b.y, -b.z};
+            cosTheta = -cosTheta;
+        }
+
+        if (cosTheta > 0.9995f) {
+            Quaternion result = {
+                a.w + t*(end.w-a.w),
+                a.x + t*(end.x-a.x),
+                a.y + t*(end.y-a.y),
+                a.z + t*(end.z-a.z)
+            };
+
+            return unitQuaternion(result);
+        }
+
+        float theta = std::acos(cosTheta);
+        float sinTheta = std::sin(theta);
+
+        float weightA = std::sin((1-t)*theta) / sinTheta;
+        float weightB = std::sin(t*theta) / sinTheta;
+
+        return Quaternion{
+            weightA*a.w + weightB*end.w,
+            weightA*a.x + weightB*end.x,
+            weightA*a.y + weightB*end.y,
+            weightA*a.z + weightB*end.z
+        };
+    }
 }
