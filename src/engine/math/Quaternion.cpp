@@ -1,4 +1,5 @@
 #include "Quaternion.hpp"
+#include "Vector3.hpp"
 #include <cmath>
 
 namespace math {
@@ -31,5 +32,29 @@ namespace math {
 
     Quaternion conjugate(const Quaternion& q) {
         return {q.w, -q.x, -q.y, -q.z};
+    }
+    Quaternion fromAxisAngle(const Vector3 &axis, float angle) {
+        Vector3 normalised = unitVector(axis);
+        float halfAngle = angle / 2.f;
+        float s = std::sin(halfAngle);
+        return {
+            std::cos(halfAngle),
+            normalised.x * s,
+            normalised.y * s,
+            normalised.z * s
+        };
+    }
+
+    Quaternion inverse(const Quaternion& q){
+        float mag = magnitude(q);
+        if(!mag) return {1, 0, 0, 0};
+        Quaternion numerator = conjugate(q);
+        float denominator = mag * mag;
+        return {
+            numerator.w / denominator,
+            numerator.x / denominator,
+            numerator.y / denominator,
+            numerator.z / denominator
+        };
     }
 }

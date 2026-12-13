@@ -1,4 +1,5 @@
 #pragma once
+#include "Vector3.hpp"
 
 namespace math {
     struct Quaternion {
@@ -11,4 +12,6 @@ namespace math {
     float magnitude(const Quaternion& q);
     Quaternion unitQuaternion(const Quaternion& q);
     Quaternion conjugate(const Quaternion& q);
+    Quaternion fromAxisAngle(const Vector3& axis, float angle);
+    Quaternion inverse(const Quaternion& q);
 }
