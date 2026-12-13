@@ -1,4 +1,5 @@
 #include "Matrix4.hpp"
+#include <cmath>
 
 namespace math {
     Matrix4 identity() {
@@ -53,6 +54,32 @@ namespace math {
         matrix.elements[0][0] = scale.x;
         matrix.elements[1][1] = scale.y;
         matrix.elements[2][2] = scale.z;
+
+        return matrix;
+    }
+    Matrix4 rotationX(float angle){
+        Matrix4 matrix = identity();
+        matrix.elements[1][1] = std::cos(angle);
+        matrix.elements[2][2] = std::cos(angle);
+        matrix.elements[2][1] = std::sin(angle);
+        matrix.elements[1][2] = -1 * std::sin(angle);
+        return matrix;
+    }
+    Matrix4 rotationY(float angle){
+        Matrix4 matrix = identity();
+        matrix.elements[0][0] = std::cos(angle);
+        matrix.elements[0][2] = std::sin(angle);
+        matrix.elements[2][0] = -1 * std::sin(angle);
+        matrix.elements[2][2] = std::cos(angle);
+
+        return matrix;
+    }
+    Matrix4 rotationZ(float angle){
+        Matrix4 matrix = identity();
+        matrix.elements[0][0] = std::cos(angle);
+        matrix.elements[1][1] = std::cos(angle);
+        matrix.elements[0][1] = -1 * std::sin(angle);
+        matrix.elements[1][0] = std::sin(angle);
 
         return matrix;
     }

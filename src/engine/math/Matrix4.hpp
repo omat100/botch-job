@@ -9,4 +9,9 @@ namespace math {
     Matrix4 operator+(const Matrix4& a, const Matrix4& b);
     Matrix4 operator-(const Matrix4& a, const Matrix4& b);
     Matrix4 translation(const Vector3& position);
+    Matrix4 scaling(const Vector3& scale);
+    Matrix4 rotationX(float angle);
+    Matrix4 rotationY(float angle);
+    Matrix4 rotationZ(float angle);
+    Matrix4 transpose(const Matrix4& matrix);
 }
