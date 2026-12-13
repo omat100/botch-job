@@ -147,4 +147,19 @@ namespace math {
         }
         return result;
     }
+
+    // - fov: Field of view (in radians).
+    // - aspectRatio: Screen width / screen height.
+    // - nearPlane: Nearest visible depth.
+    // - farPlane: Farthest visible depth.
+    Matrix4 perspective(float fov, float aspectRatio, float nearPlane,
+                        float farPlane) {
+      Matrix4 matrix{};
+      matrix.elements[0][0] = 1/(aspectRatio * std::tan(fov/2));
+      matrix.elements[1][1] = 1/std::tan(fov/2);
+      matrix.elements[2][2] = -1 * (farPlane + nearPlane)/(farPlane - nearPlane);
+      matrix.elements[3][2] = -1;
+      matrix.elements[2][3] = -2 * farPlane * nearPlane/(farPlane - nearPlane);
+      return matrix;
+    }
 }

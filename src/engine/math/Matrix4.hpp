@@ -16,4 +16,5 @@ namespace math {
     Matrix4 transpose(const Matrix4& matrix);
     float determinant(const Matrix4& matrix);
     Matrix4 inverse(const Matrix4& matrix);
+    Matrix4 perspective(float fov, float aspectRatio, float nearPlane, float farPlane);
 }
