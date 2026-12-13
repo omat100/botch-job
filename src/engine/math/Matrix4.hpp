@@ -14,4 +14,5 @@ namespace math {
     Matrix4 rotationY(float angle);
     Matrix4 rotationZ(float angle);
     Matrix4 transpose(const Matrix4& matrix);
+    float determinant(const Matrix4& matrix);
 }

@@ -98,4 +98,21 @@ namespace math {
         float num3 = matrix[0][2]*(matrix[1][0]*matrix[2][1] - matrix[1][2]*matrix[2][0]);
         return num1 + num2 + num3;
     }
+    float determinant(const Matrix4& matrix) {
+        float result = 0;
+        for (int j = 0; j < 4; j++) {
+            float minor[3][3]{};
+            for (int row = 1; row < 4; row++) {
+                int colIndex = 0;
+                for (int col = 0; col < 4; col++) {
+                    if (col == j) continue;
+                    minor[row - 1][colIndex] = matrix.elements[row][col];
+                    colIndex++;
+                }
+            }
+            float sign = (j % 2 == 0) ? 1.0f : -1.0f;
+            result += sign * matrix.elements[0][j] * determinant3x3(minor);
+        }
+        return result;
+    }
 }
