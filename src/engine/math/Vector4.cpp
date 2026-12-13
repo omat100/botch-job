@@ -1,4 +1,5 @@
 #include "Vector4.hpp"
+
 #include <cmath>
 
 namespace math {
@@ -30,5 +31,17 @@ namespace math {
 
     float dotProduct(const Vector4& a, const Vector4& b) {
         return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+    }
+    Vector4 operator*(const Matrix4& matrix, const Vector4& vector){
+        float x = matrix.elements[0][0]*vector.x + matrix.elements[0][1]*vector.y
+            + matrix.elements[0][2]*vector.z + matrix.elements[0][3]*vector.w;
+        float y = matrix.elements[1][0]*vector.x + matrix.elements[1][1]*vector.y
+            + matrix.elements[1][2]*vector.z + matrix.elements[1][3]*vector.w;
+        float z = matrix.elements[2][0]*vector.x + matrix.elements[2][1]*vector.y
+            + matrix.elements[2][2]*vector.z + matrix.elements[2][3]*vector.w;
+        float w = matrix.elements[3][0]*vector.x + matrix.elements[3][1]*vector.y
+            + matrix.elements[3][2]*vector.z + matrix.elements[3][3]*vector.w;
+
+        return Vector4{x, y, z, w};
     }
 }
