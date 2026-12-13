@@ -39,4 +39,21 @@ namespace math {
         }
         return result;
     }
+    Matrix4 translation(const Vector3& position){
+        Matrix4 matrix = identity();
+        matrix.elements[0][3] = position.x;
+        matrix.elements[1][3] = position.y;
+        matrix.elements[2][3] = position.z;
+
+        return matrix;
+    }
+
+    Matrix4 scaling(const Vector3& scale) {
+        Matrix4 matrix = identity();
+        matrix.elements[0][0] = scale.x;
+        matrix.elements[1][1] = scale.y;
+        matrix.elements[2][2] = scale.z;
+
+        return matrix;
+    }
 }
