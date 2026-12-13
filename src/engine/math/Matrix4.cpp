@@ -83,4 +83,13 @@ namespace math {
 
         return matrix;
     }
+    Matrix4 transpose(const Matrix4& matrix){
+        Matrix4 result{};
+        for(int i = 0; i < 4; i++){
+            for(int j = 0; j < 4; j++){
+                result.elements[i][j] = matrix.elements[j][i];
+            }
+        }
+        return result;
+    }
 }
