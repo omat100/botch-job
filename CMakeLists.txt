@@ -22,11 +22,13 @@ add_executable(BotchJob
     src/main.cpp
     src/engine/core/Application.cpp
     src/engine/platform/RaylibBackend.cpp
+    src/game/core/Game.cpp
 )
 
 target_include_directories(BotchJob PRIVATE
     src
     src/engine
+    src/game
 )
 
 target_link_libraries(BotchJob PRIVATE raylib)

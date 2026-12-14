@@ -1,4 +1,5 @@
 #pragma once
+#include "../../game/core/Game.hpp"
 
 namespace engine {
     class Application {
@@ -7,6 +8,7 @@ namespace engine {
         void stop();
 
     private:
+        game::core::Game game;
         void update(float deltaTime);
         void render();
         void initialize();

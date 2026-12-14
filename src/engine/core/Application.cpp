@@ -1,5 +1,6 @@
 #include "Application.hpp"
 #include "../platform/RaylibBackend.hpp"
+#include "raylib.h"
 #include <chrono>
 
 namespace engine {
@@ -30,12 +31,16 @@ namespace engine {
     }
 
     void Application::update(float deltaTime) {
-
+        if(platform::raylib::isKeyPressed(KEY_ESCAPE)){
+            stop();
+        }
+        game.update(deltaTime);
     }
 
     void Application::render() {
         platform::raylib::beginDrawing();
         platform::raylib::drawText("YOO", 22, 23, 31);
+        game.render();
         platform::raylib::endDrawing();
     }
 }
