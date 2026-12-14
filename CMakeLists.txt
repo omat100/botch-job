@@ -21,6 +21,8 @@ FetchContent_MakeAvailable(raylib)
 add_executable(BotchJob
     src/main.cpp
     src/engine/core/Application.cpp
+    src/engine/graphics/Camera.cpp
+    src/engine/input/Input.cpp
     src/engine/platform/RaylibBackend.cpp
     src/game/core/Game.cpp
 )

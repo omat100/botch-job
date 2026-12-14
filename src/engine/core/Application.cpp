@@ -1,6 +1,6 @@
 #include "Application.hpp"
 #include "../platform/RaylibBackend.hpp"
-#include "raylib.h"
+#include "../input/Input.hpp"
 #include <chrono>
 
 namespace engine {
@@ -31,7 +31,7 @@ namespace engine {
     }
 
     void Application::update(float deltaTime) {
-        if(platform::raylib::isKeyPressed(KEY_ESCAPE)){
+        if(engine::input::isKeyPressed(engine::input::Key::Escape)){
             stop();
         }
         game.update(deltaTime);
