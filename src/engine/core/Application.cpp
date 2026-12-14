@@ -35,6 +35,7 @@ namespace engine {
 
     void Application::render() {
         platform::raylib::beginDrawing();
+        platform::raylib::drawText("YOO", 22, 23, 31);
         platform::raylib::endDrawing();
     }
 }
