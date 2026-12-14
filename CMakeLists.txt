@@ -4,6 +4,7 @@ project(BotchJob LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include(FetchContent)
 
@@ -17,6 +18,15 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(raylib)
 
-add_executable(BotchJob src/main.cpp)
+add_executable(BotchJob
+    src/main.cpp
+    src/engine/core/Application.cpp
+    src/engine/platform/RaylibBackend.cpp
+)
+
+target_include_directories(BotchJob PRIVATE
+    src
+    src/engine
+)
 
 target_link_libraries(BotchJob PRIVATE raylib)

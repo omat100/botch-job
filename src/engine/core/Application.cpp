@@ -1,10 +1,12 @@
 #include "Application.hpp"
+#include "../platform/RaylibBackend.hpp"
 #include <chrono>
 
 namespace engine {
     void Application::run() {
+        initialize();
         auto start = std::chrono::steady_clock::now();
-        while (running) {
+        while (running && !platform::raylib::shouldClose()) {
             auto end = std::chrono::steady_clock::now();
             std::chrono::duration<float> diff = end - start;
             float deltaTime = diff.count();
@@ -12,6 +14,7 @@ namespace engine {
             render();
             start = end;
         }
+        shutdown();
     }
 
     void Application::stop() {
@@ -19,11 +22,11 @@ namespace engine {
     }
 
     void Application::initialize(){
-
+        platform::raylib::initialize(600, 400,"Botch Job");
     }
 
     void Application::shutdown(){
-
+        platform::raylib::close();
     }
 
     void Application::update(float deltaTime) {
@@ -31,6 +34,7 @@ namespace engine {
     }
 
     void Application::render() {
-
+        platform::raylib::beginDrawing();
+        platform::raylib::endDrawing();
     }
 }
