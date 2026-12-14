@@ -7,6 +7,7 @@ namespace game::entities {
         private:
             math::Transform transform;
             short int health;
+            bool alive = true;
             // humans dont cause damage
 
         public:
@@ -21,6 +22,7 @@ namespace game::entities {
 
             math::Vector3 getScale() const { return transform.scale; }
 
+            bool isAlive() const { return alive; }
         protected:
             virtual void healthLost(short int damage); // damage wont be taken by models
     };
