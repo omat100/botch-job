@@ -1,7 +1,7 @@
 #pragma once
 
 #include "GameObject.hpp"
-#include "../math/Transform.hpp"
+#include "../../engine/math/Transform.hpp"
 namespace game::entities {
     class Hero : public GameObject {
         private:

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../math/Transform.hpp"
-#include "../math/Vector3.hpp"
-#include "../math/BoundingBox.hpp"
+#include "../../engine/math/Transform.hpp"
+#include "../../engine/math/Vector3.hpp"
+#include "../../engine/math/BoundingBox.hpp"
 namespace game::entities {
     class GameObject {
         private:
