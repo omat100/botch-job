@@ -26,8 +26,8 @@ namespace engine {
 
     void Application::initialize(){
         platform::raylib::initialize(600, 400,"Botch Job");
-        camera.position = {0.0f, 0.0f, 4.0f};
-        camera.lookAt({0.0f, 0.0f, 0.0f});
+        camera.position = {0.0f, 1.6f, 4.0f};
+        camera.lookAt({0.0f, 1.6f, 0.0f});
         hero.setPosition({0.0f, 0.0f, 0.0f});
     }
 

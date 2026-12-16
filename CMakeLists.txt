@@ -37,3 +37,7 @@ target_include_directories(BotchJob PRIVATE
 )
 
 target_link_libraries(BotchJob PRIVATE raylib)
+
+target_compile_definitions(BotchJob PRIVATE
+    BOTCHJOB_ASSETS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/game/assets"
+)

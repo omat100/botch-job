@@ -1,6 +1,11 @@
 #pragma once
 
 #include "raylib.h"
+#include "rlgl.h"
+
+#ifndef BOTCHJOB_ASSETS_DIR
+#define BOTCHJOB_ASSETS_DIR "src/game/assets"
+#endif
 
 class Level1 {
 private:
@@ -13,10 +18,12 @@ public:
 
     void Draw() {
         if (!loaded) {
-            room = LoadModel("../src/game/assets/level1/tempRoom.obj");
+            room = LoadModel(BOTCHJOB_ASSETS_DIR "/level1/tempRoom.obj");
             loaded = true;
         }
+        rlDisableBackfaceCulling();
         DrawModel(room, {0, 0, 0}, 1.0f, WHITE);
+        rlEnableBackfaceCulling();
     }
 
     ~Level1() {
