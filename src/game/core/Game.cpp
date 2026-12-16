@@ -3,18 +3,9 @@
 
 namespace game::core {
 
-    Game::Game() {
-        camera.position = {0.0f, 1.0f, 4.0f};
-        camera.lookAt({0.0f, 0.0f, 0.0f});
-    }
-
-    void Game::update(float deltaTime) {
-
-    }
-
-    void Game::render() {
+    void Game::render(const engine::Camera& camera, const game::entities::GameObject& object) {
         platform::raylib::beginCamera(camera);
-        platform::raylib::drawCube({0.0f, 0.0f, 0.0f}, 1.0f);
+        platform::raylib::drawCube(object.getPosition(), object.getScale());
         platform::raylib::endCamera();
     }
 

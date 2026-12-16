@@ -16,7 +16,7 @@ namespace platform::raylib {
     void drawRectangle(int x, int y, int width, int height);
     void drawCircle(int x, int y, float radius);
     void drawLine(int startX, int startY, int endX, int endY);
-    void drawCube(const math::Vector3& center, float size);
+    void drawCube(const math::Vector3& center, const math::Vector3& size);
 
     bool isKeyDown(engine::input::Key key);
     bool isKeyPressed(engine::input::Key key);

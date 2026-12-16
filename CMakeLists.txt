@@ -26,6 +26,7 @@ add_executable(BotchJob
     src/engine/math/Vector3.cpp
     src/engine/platform/RaylibBackend.cpp
     src/game/core/Game.cpp
+    src/game/entities/GameObject.cpp
 )
 
 target_include_directories(BotchJob PRIVATE
