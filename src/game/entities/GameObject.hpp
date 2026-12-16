@@ -1,7 +1,8 @@
 #pragma once
 
-#include "math/Transform.hpp"
-#include "math/Vector3.hpp"
+#include "../math/Transform.hpp"
+#include "../math/Vector3.hpp"
+#include "../math/BoundingBox.hpp"
 namespace game::entities {
     class GameObject {
         private:
@@ -23,7 +24,13 @@ namespace game::entities {
             math::Vector3 getScale() const { return transform.scale; }
 
             bool isAlive() const { return alive; }
-        protected:
+
+            // Axis-aligned box around the object; scale is treated as full size.
+            math::BoundingBox getBoundingBox() const {
+                math::Vector3 half{transform.scale.x * 0.5f, transform.scale.y * 0.5f, transform.scale.z * 0.5f};
+                return math::BoundingBox{transform.position - half, transform.position + half};
+            }
+
             virtual void healthLost(short int damage); // damage wont be taken by models
     };
 }
