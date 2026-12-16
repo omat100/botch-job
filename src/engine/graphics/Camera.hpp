@@ -13,6 +13,17 @@ namespace engine {
         float fov = 60.0f; // Vertical field of view, in degrees
         float nearPlane = 0.1f;
         float farPlane = 1000.0f;
+
+        math::Vector3 forward() const;
+        math::Vector3 right() const;
+
+        void moveForward(float distance);
+        void moveRight(float distance);
+        void moveUp(float distance);
+
+        void lookAt(const math::Vector3& point);
+        void rotateYaw(float degrees);
+        void rotatePitch(float degrees);
     };
 
 }

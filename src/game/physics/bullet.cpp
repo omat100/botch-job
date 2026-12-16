@@ -1,5 +1,5 @@
 #include "bullet.hpp"
-#include "../math/Ray.hpp"
+#include "../../engine/math/Ray.hpp"
 
 namespace physics::bullet {
     Hit shoot(const game::entities::GunType& gunType, const math::Transform& transform,

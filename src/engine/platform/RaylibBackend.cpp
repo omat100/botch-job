@@ -170,6 +170,10 @@ namespace platform::raylib {
         DrawLine(startX, startY, endX, endY, PURPLE);
     }
 
+    void drawCube(const math::Vector3& center, float size){
+        DrawCube({center.x, center.y, center.z}, size, size, size, RED);
+    }
+
     bool isKeyDown(engine::input::Key key){
         return IsKeyDown(toRaylibKey(key));
     }
