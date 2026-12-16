@@ -3,17 +3,19 @@
 #include "../../engine/math/Transform.hpp"
 #include "../../engine/math/Vector3.hpp"
 #include "../../engine/math/BoundingBox.hpp"
+#include "../../engine/graphics/Shape.hpp"
 namespace game::entities {
     class GameObject {
         private:
             math::Transform transform;
             short int health;
             bool alive = true;
+            engine::Shape shape;
             // humans dont cause damage
 
         public:
-            GameObject(math::Transform transform, short int health)
-            : transform(transform), health(health) {}
+            GameObject(math::Transform transform, short int health, engine::Shape shape = engine::Shape::Cube)
+            : transform(transform), health(health), shape(shape) {}
 
             short int getHealth() const { return health; }
             void setHealth(short int health) { this->health = health; }
@@ -22,6 +24,7 @@ namespace game::entities {
             void setPosition(math::Vector3 position) {transform.position = position; }
 
             math::Vector3 getScale() const { return transform.scale; }
+            engine::Shape getShape() const { return shape; }
 
             bool isAlive() const { return alive; }
 

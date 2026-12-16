@@ -10,7 +10,7 @@ namespace game::entities{
             math::Transform transform;
         public:
             Box(math::Transform transform)
-            : game::entities::GameObject(transform, 1), transform(transform) {}
+            : game::entities::GameObject(transform, 1, engine::Shape::Cube), transform(transform) {}
 
             void healthLost(short int damage) override {}
     };

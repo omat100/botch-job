@@ -1,6 +1,6 @@
 #pragma once
 #include "../../game/core/Game.hpp"
-#include "../../game/entities/Box.hpp"
+#include "../../game/entities/Hero.hpp"
 #include "../graphics/Camera.hpp"
 
 namespace engine {
@@ -13,7 +13,7 @@ namespace engine {
     private:
         game::core::Game game;
         Camera camera;
-        game::entities::Box cube;
+        game::entities::Hero hero;
         void update(float deltaTime);
         void render();
         void initialize();

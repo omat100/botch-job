@@ -27,6 +27,7 @@ add_executable(BotchJob
     src/engine/platform/RaylibBackend.cpp
     src/game/core/Game.cpp
     src/game/entities/GameObject.cpp
+    src/game/entities/Hero.cpp
 )
 
 target_include_directories(BotchJob PRIVATE
